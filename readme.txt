@@ -120,6 +120,9 @@ You can report any security bugs found in the source code of this plugin through
 
 == Changelog ==
 
+= TBA =
+* [FIX] The settings page opens by itself only when you activate the plugin alone in the WordPress admin. Activating it with WP-CLI no longer cancels the next WP-CLI plugin command
+
 = 4.2 - 2026-08-03 =
 * [NEW] Technical support and Terms and conditions links added next to the license key (PRO add-on)
 * [NEW] The license status now shows a distinct "Expired" state instead of just Valid/Invalid (PRO add-on)

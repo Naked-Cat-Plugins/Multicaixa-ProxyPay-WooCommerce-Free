@@ -96,7 +96,10 @@ function admin_notices_multicaixa_woocommerce_not_active() {
  * On activation, set a transient so we can redirect to the settings page.
  */
 function multicaixa_activation_redirect() {
-	set_transient( 'multicaixa_activation_redirect_' . get_current_user_id(), true, 30 );
+	// Only when activated alone in wp-admin: never with WP-CLI, the REST API or a bulk activation.
+	if ( ! ( defined( 'WP_CLI' ) && WP_CLI ) && is_admin() && ! isset( $_REQUEST['checked'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		set_transient( 'multicaixa_activation_redirect_' . get_current_user_id(), true, 30 );
+	}
 }
 register_activation_hook( __FILE__, 'multicaixa_activation_redirect' );
 
@@ -106,8 +109,8 @@ register_activation_hook( __FILE__, 'multicaixa_activation_redirect' );
 add_action(
 	'admin_init',
 	function () {
-		// Do not redirect during AJAX requests.
-		if ( wp_doing_ajax() ) {
+		// Do not redirect during AJAX requests or WP-CLI commands.
+		if ( wp_doing_ajax() || ( defined( 'WP_CLI' ) && WP_CLI ) ) {
 			return;
 		}
 		$transient_key = 'multicaixa_activation_redirect_' . get_current_user_id();
